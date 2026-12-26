@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Search Engine Studio — Open-Web Fresh Jobs &amp; Contacts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071120;
+      --bg-grad: radial-gradient(circle at top right, #102a4c 0%, #071120 55%);
+      --surface: #0d1b31;
+      --surface-2: #081325;
+      --border: rgba(148, 197, 255, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-hover: #38bdf8;
+      --accent-ink: #ffffff;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --table-head: #0a172b;
+      --row-hover: rgba(56, 189, 248, 0.06);
+      --log-bg: #040b16;
+      --log-text: #86efac;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-grad: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-ink: #ffffff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --table-head: #f1f5f9;
+      --row-hover: #f8fafc;
+      --log-bg: #0f172a;
+      --log-text: #86efac;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .material-symbols-outlined {
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.2px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      letter-spacing: 0.3px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 24px;
+      max-width: 1620px;
+      margin: 0 auto;
+    }
+    .layout > * { min-width: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+    .field-label:first-child { margin-top: 0; }
+    .field-label .material-symbols-outlined { font-size: 16px; color: var(--accent); }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    textarea { min-height: 86px; resize: vertical; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    .btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: var(--accent-ink); }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-grid .btn { margin-top: 0; min-height: 38px; padding: 8px; font-size: 12.5px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stat .k { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat .v { font-family: "Plus Jakarta Sans", sans-serif; font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .stat-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 420px;
+      min-width: 220px;
+    }
+    .search-box .material-symbols-outlined {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .search-box input { padding-left: 36px; }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: auto;
+      max-height: 460px;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--table-head);
+      color: var(--muted);
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      max-width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: var(--row-hover); }
+    td a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    td a:hover { text-decoration: underline; }
+
+    .apply-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .apply-pill .material-symbols-outlined { font-size: 14px; }
+
+    .logs-card {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .logs-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .logs {
+      background: var(--log-bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--log-text);
+      height: 140px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .hint { font-size: 12px; color: var(--muted); }
+    .toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 999; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+    }
+    .toast.err { border-color: var(--red); color: var(--red); }
+
+    @media (max-width: 1080px) {
+      .layout { grid-template-columns: 300px minmax(0, 1fr); padding: 14px 16px; }
+    }
+    @media (max-width: 900px) {
+      .topbar { padding: 12px 14px; }
+      .layout { grid-template-columns: 1fr; padding: 12px; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .search-box { max-width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .brand { font-size: 15px; }
+      .row2 { grid-template-columns: 1fr; }
+      .stat { padding: 11px 12px; }
+      .stat .v { font-size: 18px; }
+      td { max-width: 165px; font-size: 12px; padding: 8px 10px; }
+      .toast-wrap { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon"><span class="material-symbols-outlined">work</span></span>
+      <span>Job Search Engine Studio</span>
+      <span class="badge" id="statusBadge">IDLE</span>
+    </div>
+    <div class="top-actions">
+      <span class="badge"><span class="material-symbols-outlined" style="font-size:15px;">public</span> ENTIRE WEB &bull; ALL JOB SITES</span>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark Theme">
+        <span class="material-symbols-outlined" id="themeIcon">light_mode</span>
+        <span id="themeText">Light Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="card">
+      <label class="field-label"><span class="material-symbols-outlined">search</span> Job Role / Keywords</label>
+      <input id="roleInput" type="text" placeholder="e.g. Python Developer, Data Analyst" value="Python Developer" />
+
+      <label class="field-label"><span class="material-symbols-outlined">location_on</span> Cities (one per line, or Remote)</label>
+      <textarea id="locationsInput">Bengaluru
+Remote</textarea>
+      <div class="chips">
+        <span class="chip" onclick="addCity('Bengaluru')">+ Bengaluru</span>
+        <span class="chip" onclick="addCity('Hyderabad')">+ Hyderabad</span>
+        <span class="chip" onclick="addCity('Mumbai')">+ Mumbai</span>
+        <span class="chip" onclick="addCity('Pune')">+ Pune</span>
+        <span class="chip" onclick="addCity('Remote')">+ Remote</span>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label class="field-label"><span class="material-symbols-outlined">schedule</span> Freshness</label>
+          <select id="freshnessSelect">
+            <option value="24h">Past 24 Hours</option>
+            <option value="3d">Past 3 Days</option>
+            <option value="7d" selected>Past 7 Days</option>
+            <option value="30d">Past 30 Days</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label"><span class="material-symbols-outlined">tune</span> Work Mode</label>
+          <select id="workModeSelect">
+            <option value="all" selected>All Modes</option>
+            <option value="remote">Remote / WFH</option>
+            <option value="full-time">Full-time</option>
+            <option value="internship">Internship</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label"><span class="material-symbols-outlined">verified</span> Your Skills (for Match %)</label>
+      <input id="skillsInput" type="text" placeholder="e.g. python, fastapi, sql, react" value="python, django, fastapi, sql" />
+
+      <div class="row2">
+        <div>
+          <label class="field-label">Delay (sec)</label>
+          <input id="delayInput" type="number" min="1" max="15" value="2" />
+        </div>
+        <div>
+          <label class="field-label">Max / City</label>
+          <input id="maxInput" type="number" min="1" max="150" value="20" />
+        </div>
+      </div>
+
+      <label class="check">
+        <input id="contactsCheck" type="checkbox" checked />
+        <span>Crawl job &amp; company pages for HR Emails / Phones</span>
+      </label>
+
+      <button class="btn btn-primary" id="startBtn" onclick="startSearch()">
+        <span class="material-symbols-outlined">search</span>
+        <span>START JOB SEARCH</span>
+      </button>
+
+      <div class="btn-grid">
+        <button class="btn btn-secondary" id="pauseBtn" onclick="pauseSearch()" disabled>
+          <span class="material-symbols-outlined" id="pauseIcon">pause</span>
+          <span id="pauseText">Pause</span>
+        </button>
+        <button class="btn btn-danger" id="stopBtn" onclick="stopSearch()" disabled>
+          <span class="material-symbols-outlined">stop</span>
+          <span>Stop</span>
+        </button>
+        <button class="btn btn-secondary" id="clearBtn" onclick="clearJobs()">
+          <span class="material-symbols-outlined">delete</span>
+          <span>Clear</span>
+        </button>
+      </div>
+
+      <button class="btn btn-green" id="exportBtn" onclick="exportExcel()" disabled>
+        <span class="material-symbols-outlined">download</span>
+        <span>SAVE TO EXCEL (.xlsx)</span>
+      </button>
+    </aside>
+
+    <section>
+      <div class="stats">
+        <div class="stat">
+          <div><div class="k">Total Jobs</div><div class="v" id="stTotal">0</div></div>
+          <span class="stat-ico"><span class="material-symbols-outlined">work</span></span>
+        </div>
+        <div class="stat">
+          <div><div class="k">With HR Email</div><div class="v" id="stEmail">0</div></div>
+          <span class="stat-ico"><span class="material-symbols-outlined">mail</span></span>
+        </div>
+        <div class="stat">
+          <div><div class="k">With Phone</div><div class="v" id="stPhone">0</div></div>
+          <span class="stat-ico"><span class="material-symbols-outlined">call</span></span>
+        </div>
+        <div class="stat">
+          <div><div class="k">City Progress</div><div class="v" id="stLoc">0 / 0</div></div>
+          <span class="stat-ico"><span class="material-symbols-outlined">location_on</span></span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="material-symbols-outlined">filter_list</span>
+          <input id="filterInput" type="text" placeholder="Filter by job title, company, city, email, or website..." oninput="renderRows()" />
+        </div>
+        <span class="hint" id="filterCount"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Job Title</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Posted</th>
+              <th>Salary</th>
+              <th>Match</th>
+              <th>HR Email</th>
+              <th>Phone</th>
+              <th>Company Site</th>
+              <th>Direct Apply</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody">
+            <tr><td colspan="12" style="text-align:center;color:var(--muted);padding:34px;">Enter a job role, cities &amp; freshness filter, then click <b>START JOB SEARCH</b>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="logs-card">
+        <div class="logs-head"><span class="material-symbols-outlined">terminal</span> Live Extraction Log</div>
+        <div class="logs" id="logsBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let latestRows = [];
+    let lastRenderKey = '';
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('job_studio_theme', theme);
+      const isLight = theme === 'light';
+      document.getElementById('themeIcon').textContent = isLight ? 'dark_mode' : 'light_mode';
+      document.getElementById('themeText').textContent = isLight ? 'Dark Mode' : 'Light Mode';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    applyTheme(localStorage.getItem('job_studio_theme') || 'dark');
+
+    function addCity(city) {
+      const el = document.getElementById('locationsInput');
+      const lines = el.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!lines.some(l => l.toLowerCase() === city.toLowerCase())) {
+        lines.push(city);
+        el.value = lines.join('\n');
+      }
+    }
+
+    function showToast(msg, isErr = false) {
+      let wrap = document.getElementById('toastWrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'toastWrap';
+        wrap.className = 'toast-wrap';
+        document.body.appendChild(wrap);
+      }
+      const el = document.createElement('div');
+      el.className = 'toast' + (isErr ? ' err' : '');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    async function api(path, method = 'GET', body = null) {
+      const opts = { method, headers: {} };
+      if (body) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(path, opts);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || 'Request failed');
+      return data;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function startSearch() {
+      const role = document.getElementById('roleInput').value.trim();
+      const locations = document.getElementById('locationsInput').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const freshness = document.getElementById('freshnessSelect').value;
+      const work_mode = document.getElementById('workModeSelect').value;
+      const skills = document.getElementById('skillsInput').value.trim();
+      const scroll_delay = parseFloat(document.getElementById('delayInput').value || '2');
+      const max_per_location = parseInt(document.getElementById('maxInput').value || '20', 10);
+      const fetch_contacts = document.getElementById('contactsCheck').checked;
+
+      if (!role || !locations.length) return showToast('Enter a job role and at least one city.', true);
+      try {
+        await api('/api/jobs/start', 'POST', {
+          source: 'web', role, locations, freshness, work_mode, skills,
+          scroll_delay, max_per_location, fetch_contacts, headless: false,
+        });
+        showToast('Open-web job search started...');
+        refreshStatus();
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function pauseSearch() { await api('/api/jobs/pause', 'POST'); refreshStatus(); }
+    async function stopSearch() { await api('/api/jobs/stop', 'POST'); refreshStatus(); }
+    async function clearJobs() {
+      try {
+        await api('/api/jobs/clear', 'POST');
+        lastRenderKey = '';
+        refreshStatus();
+      } catch (e) { showToast(e.message, true); }
+    }
+    function exportExcel() { window.location.href = '/api/jobs/export'; }
+
+    function renderRows(force = false) {
+      const q = (document.getElementById('filterInput').value || '').trim().toLowerCase();
+      const key = `${latestRows.length}|${q}`;
+      if (!force && key === lastRenderKey) return;
+      lastRenderKey = key;
+
+      const rows = q
+        ? latestRows.filter(r => `${r.title} ${r.company} ${r.location} ${r.email} ${r.source}`.toLowerCase().includes(q))
+        : latestRows;
+      document.getElementById('filterCount').textContent = latestRows.length ? `Showing ${rows.length} of ${latestRows.length} jobs` : '';
+      const tbody = document.getElementById('rowsBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:34px;">No matching jobs yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td title="${esc(r.title)}">${esc(r.title)}</td>
+          <td title="${esc(r.company)}">${esc(r.company)}</td>
+          <td>${esc(r.location)}</td>
+          <td>${esc(r.posted)}</td>
+          <td>${esc(r.salary)}</td>
+          <td>${esc(r.match_pct)}</td>
+          <td>${r.email ? `<a href="mailto:${esc(r.email.split(',')[0].trim())}">${esc(r.email)}</a>` : ''}</td>
+          <td>${r.phone ? `<a href="tel:${esc(r.phone.split(',')[0].trim())}">${esc(r.phone)}</a>` : ''}</td>
+          <td>${r.website ? `<a href="${esc(r.website)}" target="_blank">${esc(r.website.replace(/^https?:\/\//, ''))}</a>` : ''}</td>
+          <td>${r.apply_url ? `<a class="apply-pill" href="${esc(r.apply_url)}" target="_blank"><span class="material-symbols-outlined">open_in_new</span>Apply</a>` : ''}</td>
+          <td>${esc(r.source)}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function refreshStatus() {
+      try {
+        const d = await api('/api/jobs/status');
+        document.getElementById('statusBadge').textContent = (d.status || 'idle').toUpperCase();
+        document.getElementById('stTotal').textContent = d.total_results;
+        document.getElementById('stEmail').textContent = d.with_email;
+        document.getElementById('stPhone').textContent = d.with_phone;
+        document.getElementById('stLoc').textContent = `${d.loc_index} / ${d.loc_total}` + (d.current_location ? ` (${d.current_location})` : '');
+
+        document.getElementById('startBtn').disabled = d.running;
+        document.getElementById('pauseBtn').disabled = !d.running;
+        document.getElementById('pauseIcon').textContent = d.paused ? 'play_arrow' : 'pause';
+        document.getElementById('pauseText').textContent = d.paused ? 'Resume' : 'Pause';
+        document.getElementById('stopBtn').disabled = !d.running;
+        document.getElementById('clearBtn').disabled = d.running;
+        document.getElementById('exportBtn').disabled = d.total_results === 0;
+
+        latestRows = d.rows || [];
+        renderRows(false);
+        const logsBox = document.getElementById('logsBox');
+        const nextLog = (d.logs || []).join('\n');
+        if (logsBox.textContent !== nextLog) {
+          logsBox.textContent = nextLog;
+          logsBox.scrollTop = logsBox.scrollHeight;
+        }
+      } catch (_) {}
+    }
+
+    refreshStatus();
+    setInterval(refreshStatus, 1500);
+  </script>
+</body>
+</html>
